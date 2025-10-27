@@ -1,0 +1,178 @@
+/* --- 1. CONFIGURAÇÃO GERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Faz a rolagem ser suave ao clicar nos links da sidebar */
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #121212; 
+    color: #e0e0e0; 
+    font-family: 'Montserrat', sans-serif; 
+    
+    /* CRIA O LAYOUT DE 2 COLUNAS */
+    display: flex;
+}
+
+/* --- 2. BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+    /* Cor de fundo da barra */
+    background-color: #000000; 
+    
+    /* Largura da barra */
+    width: 100px; 
+    
+    /* Posição fixa: fica sempre na tela */
+    position: fixed; 
+    left: 0;
+    top: 0;
+    height: 100vh; /* Altura total da tela */
+    
+    /* Alinha os ícones verticalmente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza os links no meio */
+    align-items: center;
+}
+
+.nav-link {
+    /* Remove o sublinhado */
+    text-decoration: none; 
+    color: #aaaaaa; /* Cor padrão do link */
+    
+    /* Centraliza o ícone e o texto */
+    text-align: center; 
+    
+    /* Espaçamento */
+    padding: 25px 0; 
+    width: 100%; /* Ocupa toda a largura da barra */
+    
+    /* Efeito suave na cor */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Estilo do ícone (<i>) */
+.nav-link i {
+    font-size: 1.8rem; /* Tamanho do ícone */
+}
+
+/* Estilo do texto (p) */
+.nav-link p {
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* Efeito HOVER: quando passa o mouse */
+.nav-link:hover {
+    background-color: #333; /* Fundo cinza escuro */
+    color: #ffffff; /* Texto fica branco */
+}
+
+/* --- 3. CONTEÚDO PRINCIPAL (DIREITA) --- */
+.main-content {
+    /* Empurra o conteúdo para a direita 
+       (MESMA LARGURA da sidebar) */
+    margin-left: 100px; 
+    
+    /* Garante que ocupe o resto da tela */
+    flex-grow: 1; 
+}
+
+/* Estilo padrão para todas as "páginas" */
+.page-section {
+    /* Cada seção ocupa 100% da altura da tela */
+    min-height: 100vh; 
+    
+    /* Centraliza o conteúdo (vertical e horizontal) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    padding: 40px;
+    border-bottom: 1px solid #333; /* Linha sutil entre seções */
+}
+
+/* --- 4. ESTILOS DAS PÁGINAS ESPECÍFICAS --- */
+
+/* SEÇÃO #HOME */
+#home {
+    /* A MÁGICA: Sua foto como plano de fundo */
+    background-image: url('ghu.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    
+    /* Para o texto "I'm Gustavo Pego" */
+    color: #ffffff; 
+    text-align: center;
+}
+
+/* Adiciona uma camada escura sobre a foto 
+   para o texto branco ficar legível */
+#home {
+    position: relative;
+}
+#home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ajuste o '0.4' para mais (escuro) ou menos (claro) */
+    background-color: rgba(0, 0, 0, 0.4); 
+}
+
+/* Traz o texto para CIMA da camada escura */
+#home .io {
+    position: relative;
+    z-index: 2;
+}
+
+#home .io h1 {
+    font-size: 3.5rem;
+}
+#home .io p {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #cccccc;
+}
+
+/* SEÇÃO #ABOUT e OUTRAS */
+.page-section h2 {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+.page-section .about-text {
+    font-size: 1.1rem;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.7;
+    color: #aaaaaa;
+}
+/* --- ESTILO DO LINK WHATSAPP (na seção Contact) --- */
+
+.whatsapp-link {
+    display: inline-flex; /* Alinha o ícone e o texto */
+    align-items: center;
+    
+    text-decoration: none; /* Remove sublinhado */
+    color: #FFFFFF; /* Cor do texto */
+    background-color: #25D366; /* Cor do WhatsApp */
+    
+    padding: 12px 25px; /* Espaçamento interno */
+    margin-top: 25px; /* Espaço acima do botão */
+    
+    border-radius: 50px; /* Deixa o botão arredondado */
+    font-weight: 700;
+    font-size: 1.1rem;
+    
+    transition: background-color 0.3s, transform 0.3s;
+}
